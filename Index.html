@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Airline Reservation System</title>
+<link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+<h2>✈️ Airline Flight Booking</h2>
+<hr>
+
+<form id="bookingForm">
+
+    <label>Passenger Name</label><br>
+    <input type="text" id="name" required><br><br>
+
+    <label>Passenger Type</label><br>
+    <select id="passengerType">
+        <option value="adult">Adult</option>
+        <option value="child">Child</option>
+    </select><br><br>
+
+    <label>From</label><br>
+    <select id="from" required>
+        <option value="">Select City</option>
+        <option value="lagos">Lagos</option>
+        <option value="abuja">Abuja</option>
+        <option value="portharcourt">Port Harcourt</option>
+        <option value="london">Akure</option>
+        <option value="london">Kano</option>
+        <option value="london">Asaba</option>
+        <option value="london">Ilorin</option>
+        <option value="london">Warri</option>
+        <option value="london">Ekiti</option>
+        <option value="london">Ghana</option>
+        <option value="london">Togo</option>
+        <option value="london">Canada</option>
+        <option value="london">Italy</option>
+        <option value="london">China</option>
+        <option value="london">London</option>
+        <option value="nairobi">Nairobi</option>
+        <option value="london">India</option>
+        <option value="london">Dubai</option>
+        <option value="london">Seychelles</option>
+        <option value="london">United States</option>
+    </select><br><br>
+
+    <label>To</label><br>
+    <select id="to" required>
+        <option value="lagos">Lagos</option>
+        <option value="abuja">Abuja</option>
+        <option value="portharcourt">Port Harcourt</option>
+        <option value="london">Akure</option>
+        <option value="london">Kano</option>
+        <option value="london">Asaba</option>
+        <option value="london">Ilorin</option>
+        <option value="london">Warri</option>
+        <option value="london">Ekiti</option>
+        <option value="london">Ghana</option>
+        <option value="london">Togo</option>
+        <option value="london">Canada</option>
+        <option value="london">Italy</option>
+        <option value="london">China</option>
+        <option value="london">London</option>
+        <option value="nairobi">Nairobi</option>
+        <option value="london">India</option>
+        <option value="london">Dubai</option>
+        <option value="london">Seychelles</option>
+        <option value="london">United States</option>
+    </select><br><br>
+
+    <label>Travel Date</label><br>
+    <input type="date" id="date" required><br><br>
+
+    <label>Trip Type</label><br>
+    <select id="tripType">
+        <option value="oneway">One Way</option>
+        <option value="return">Return</option>
+    </select><br><br>
+
+    <label>Cabin Class</label><br>
+    <select id="class">
+        <option value="Economy">Economy</option>
+        <option value="Business">Business</option>
+        <option value="First Class">First Class</option>
+    </select><br><br>
+
+    <label>Seat Preference</label><br>
+    <select id="seatPreference">
+        <option value="any">Any Seat</option>
+        <option value="window">Window Seat</option>
+        <option value="aisle">Aisle Seat</option>
+    </select><br><br>
+
+    <label>Promo Code (Optional)</label><br>
+    <input type="text" id="promo" placeholder="SKY10 / FLY20"><br><br>
+
+    <button type="submit">Book Flight</button>
+
+</form>
+
+<script src="Script.js"></script>
+
+</body>
+</html>

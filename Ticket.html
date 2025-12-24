@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flight Ticket</title>
+<link rel="stylesheet" href="Style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</head>
+<body>
+
+<div id="ticket" style="max-width:650px;margin:auto;border:2px solid black;padding:20px;">
+
+    <h2>✈️ SKYLINE AIRLINES</h2>
+    <hr>
+
+    <div id="ticketDetails"></div>
+
+    <p><em>Please arrive at the airport at least 2 hours before departure.</em></p>
+
+</div>
+
+<br>
+
+<button onclick="window.print()">🖨️ Print Ticket</button>
+
+<script>
+const ticket = JSON.parse(localStorage.getItem("ticketData"));
+
+if (!ticket) {
+    document.getElementById("ticketDetails").innerHTML = "<p>No ticket found.</p>";
+} else {
+    let passengerHTML = "";
+    ticket.passengers.forEach((p, index) => {
+        passengerHTML += `<p><strong>Passenger ${index + 1}:</strong> ${p.name} (${p.type})</p>
+                          <p><strong>Seat Number:</strong> ${p.seat}</p>`;
+    });
+
+    document.getElementById("ticketDetails").innerHTML = `
+        <p><strong>PNR:</strong> ${ticket.pnr}</p>
+        <p><strong>Route:</strong> ${ticket.from.toUpperCase()} → ${ticket.to.toUpperCase()}</p>
+        <p><strong>Date:</strong> ${ticket.date}</p>
+        <p><strong>Trip Type:</strong> ${ticket.tripType}</p>
+        <p><strong>Cabin:</strong> ${ticket.seatClass}</p>
+        ${passengerHTML}
+        <p><strong>Total Paid:</strong> ₦${ticket.total.toLocaleString()}</p>
+    `;
+}
+</script>
+</body>
+</html>
